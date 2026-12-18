@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>彈力帶運動影片資料庫｜跟著影片練</title>
+<style>
+:root{--paper:#f6f1e7;--card:#fffdf8;--ink:#22283a;--mut:#666b7a;--line:#ddd3c0;--blue:#3b64a0;--rose:#b9545f;--och:#9c7720;--plum:#6e4f9e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.6;
+ background-image:radial-gradient(rgba(34,40,58,.045) 1px,transparent 1.2px);background-size:18px 18px}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+header h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,5vw,46px);line-height:1.2}
+header p{font-size:18px;color:var(--mut);margin-top:10px;max-width:46em}
+.back{display:inline-block;margin-bottom:14px;font-size:16px;color:var(--blue);font-weight:700;text-decoration:none}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat span{background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:6px 14px;font-size:16px}
+.stat b{font-size:22px;color:var(--rose);margin-right:4px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px 0}
+.tips div{background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--och);border-radius:4px;padding:12px 16px;font-size:16.5px}
+.tips b{display:block;font-size:18px}
+.filters{position:sticky;top:0;z-index:5;background:rgba(246,241,231,.96);backdrop-filter:blur(6px);padding:12px 0;border-bottom:1.5px solid var(--line);margin-bottom:18px}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:5px 0}
+.frow>label{font-size:15px;color:var(--mut);width:3.2em;flex:none}
+.chip{font:inherit;font-size:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#q{font:inherit;font-size:17px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.v{background:var(--card);border:1.5px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 10px rgba(60,45,20,.07)}
+.v .th{position:relative;aspect-ratio:16/9;background:#ddd;cursor:pointer;border:0;padding:0;display:block;width:100%}
+.v .th img{width:100%;height:100%;object-fit:cover;display:block}
+.v .th i{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.78);color:#fff;font-style:normal;font-size:14px;padding:1px 8px;border-radius:4px}
+.v .th::after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--rose);display:flex;align-items:center;justify-content:center;font-size:22px;padding-left:4px}
+.v .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.v h3{font-size:17px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.v .ch{font-size:14.5px;color:var(--mut)}
+.tg{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto}
+.tg span{font-size:13.5px;padding:1px 9px;border-radius:999px;border:1.5px solid}
+.t-part{color:var(--blue);border-color:#b9c8e2}.t-pos{color:var(--och);border-color:#e0cf9c}.t-typ{color:var(--plum);border-color:#cfc2e6}.t-aud{color:var(--rose);border-color:#e6bcc1}
+.v .ac{display:flex;gap:8px}
+.v .ac a,.v .ac button{flex:1;font:inherit;font-size:15px;font-weight:700;text-align:center;padding:7px 4px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;cursor:pointer}
+.v .ac button{background:var(--card);color:var(--ink)}
+.v .ac button.on{background:#fbeef0;border-color:var(--rose);color:var(--rose)}
+#empty{display:none;padding:40px;text-align:center;color:var(--mut);font-size:18px}
+#modal{position:fixed;inset:0;background:rgba(20,22,30,.88);display:none;align-items:center;justify-content:center;z-index:20;padding:16px;flex-direction:column;gap:12px}
+#modal.on{display:flex}
+#modal .fr{width:min(1100px,100%);aspect-ratio:16/9;background:#000}
+#modal iframe{width:100%;height:100%;border:0}
+#modal .mb{display:flex;gap:10px}
+#modal .mb a,#modal .mb button{font:inherit;font-size:17px;font-weight:700;padding:8px 20px;border-radius:999px;border:0;background:#fff;color:var(--ink);text-decoration:none;cursor:pointer}
+@media(max-width:700px){.filters{position:static}}
+footer{margin-top:40px;font-size:15px;color:var(--mut);border-top:1.5px solid var(--line);padding-top:16px}
+</style></head><body><div class="wrap">
+<a class="back" href="./">← 回到課程教案</a>
+<header><h1>彈力帶運動影片資料庫</h1>
+<p>一條彈力帶，坐著也能練。這裡整理了臺灣常見的長者彈力帶跟練影片、音樂律動、單一動作示範，挑一支打開，跟著做就可以。</p>
+<div class="stat"><span><b id="n">0</b>支影片</span><span><b>45</b>個頻道</span><span><b id="nf">0</b>支我的最愛</span></div></header>
+<div class="tips">
+<div><b>第一次帶，選這種</b>對象「長者」＋類型「跟練」＋ 10 分鐘以內</div>
+<div><b>想配音樂</b>類型選「音樂律動」，一首歌 3–5 分鐘</div>
+<div><b>只想教一招</b>類型選「單一動作」，一支不到 2 分鐘</div>
+<div><b>安全</b>先檢查彈力帶有沒有裂痕；用力時吐氣、不憋氣；會痛就停</div>
+</div>
+<div class="filters">
+<div class="frow"><input id="q" placeholder="搜尋影片名稱或頻道，例如：坐姿、肩膀、衛生局"><button class="chip" id="fav">★ 只看我的最愛</button><button class="chip" id="clr">清除篩選</button></div>
+<div class="frow" data-k="aud"><label>對象</label></div>
+<div class="frow" data-k="typ"><label>類型</label></div>
+<div class="frow" data-k="part"><label>部位</label></div>
+<div class="frow" data-k="pos"><label>姿勢</label></div>
+<div class="frow" data-k="len"><label>長度</label></div>
+</div>
+<div class="grid" id="grid"></div><div id="empty">沒有符合的影片，按「清除篩選」再試一次。</div>
+<footer>影片皆為公開的 YouTube 影片，著作權屬各原始頻道；本頁只整理連結，供志工、據點與家庭照顧者帶活動使用。分類依影片標題整理，「依影片」表示標題沒有寫明坐姿或站姿，請先看過再帶。整理：愛迪樂 鍾孟修 職能治療師（2026/12）。</footer>
+</div>
+<div id="modal"><div class="fr" id="fr"></div><div class="mb"><a id="yt" target="_blank" rel="noopener">在 YouTube 開啟</a><button id="cls">關閉</button></div></div>
+<script>
+const V=[{"id": "XKFL3bBeS2w", "t": "『愛迪樂教案分享』彈力帶運動", "ch": "愛迪樂健康促進團隊", "m": 13, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "ROwOcKEKd9Q", "t": "臺北市衛生局：高齡者彈力帶運動", "ch": "臺灣ONWF歐樂福-君好", "m": 20, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "ukO5bkiVXEU", "t": "高齡彈力帶運動  8分鐘輕鬆上手|健康好方法 #彈力帶 #高齡運動 #肌耐力運動", "ch": "健康好方法", "m": 8, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "OPLnHEDHUmg", "t": "銀髮eBOX-爺奶好Q彈-長者肌耐力-彈力帶自我訓練示範影片(小抄彈力帶)", "ch": "新北市社會局", "m": 22, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "c6ghvdqw8l4", "t": "[永和耕莘] 銀髮族身腦適能運動─彈力帶肌力訓練【長輩運動版】", "ch": "吳孟恬TIEN", "m": 27, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "R80o55kfW8U", "t": "[永和耕莘|預防及延緩失能計畫] 銀髮族身腦適能運動系列2─彈力帶肌力訓練", "ch": "吳孟恬TIEN", "m": 11, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "9kcoayX7IGY", "t": "活力彈力帶~~PART1-PART4", "ch": "臺灣ONWF歐樂福-君好", "m": 15, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "D1HuDJ9hTNM", "t": "活力運動~~彈力帶運動", "ch": "臺灣ONWF歐樂福-君好", "m": 16, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "oCbDUdkDGNg", "t": "老當益壯抗衰防跌方案：彈力帶活力運動", "ch": "臺灣ONWF歐樂福-君好", "m": 31, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "4eKg85lLEjY", "t": "彈力帶椅子操 完整版", "ch": "Meta Meta", "m": 18, "part": "全身", "pos": "坐姿", "typ": "跟練", "aud": "長者"}, {"id": "H0tEQ5kpUCk", "t": "活力健身SHOW居家運動 樂齡彈力帶(坐姿)  防疫輕運動 抗疫要動動", "ch": "社團法人中華民國健身運動協會", "m": 31, "part": "全身", "pos": "坐姿", "typ": "跟練", "aud": "長者"}, {"id": "b6iNJeONtwY", "t": "活力健身SHOW居家運動 樂齡彈力帶   防疫輕運動", "ch": "社團法人中華民國健身運動協會", "m": 15, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "Ab71pvfIb1w", "t": "30分鐘｜中高齡適合，簡易彈力帶運動｜居家運動系列", "ch": "社團法人中華民國健身運動協會", "m": 31, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "bTTQWwJDOeA", "t": "15分鐘｜彈力圈肌力運動，中高齡適合｜居家運動系列", "ch": "社團法人中華民國健身運動協會", "m": 16, "part": "下肢", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "S8gW0Icbirc", "t": "[悠活健康促進]  銀髮族體適能-彈力帶教學影片", "ch": "悠活健康促進", "m": 11, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "1lk2gbspCOc", "t": "[悠活健康促進] 雙人彈力帶 動作示範（樂齡、銀髮族）", "ch": "悠活健康促進", "m": 8, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "HpeDzOduBts", "t": "10分鐘長者運動之彈力帶操(鍛練全身肌肉)", "ch": "仁愛堂田家炳長者鄰舍中心", "m": 12, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "y4OrJw7DmWI", "t": "教您簡易居家肌力運動~彈力帶運動！", "ch": "臺中榮民總醫院", "m": 5, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "yY06dWzw2lM", "t": "彈力帶訓練(講師：劉政旻、助教：藍景耀)", "ch": "台東大學體適能團隊", "m": 35, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "tyLfyR1vxSM", "t": "112年樂齡體適能運動暨延緩失能照護計畫-彈力帶訓練影片", "ch": "台東大學體適能團隊", "m": 29, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "7TGE2Z_0jrQ", "t": "【防疫動健康】肌耐力彈力帶| 毛巾操| 預防跌倒| 抱孫有力♡♡", "ch": "汐止區全人社區關懷發展協會", "m": 9, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "stvZj8JQLXE", "t": "【屏東宅在家運動系列】依依老師 彈力帶訓練要準備彈力帶", "ch": "屏東縣政府社會處屏東縣社區照顧關懷據點", "m": 57, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "_xFJDO92QVM", "t": "2023i運動線上教練｜樂齡體育課X彈力帶｜遠離肌少症強化肌肉力量", "ch": "i運動", "m": 57, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "1XRv8TMlqIw", "t": "肌齊力全齡運動 彈力帶篇", "ch": "Suport肌齊力", "m": 35, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "yLt-Vy8LL40", "t": "銀髮族肌少症居家彈力帶阻力訓練", "ch": "META KCGM", "m": 19, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "rBjXGh94zn8", "t": "椅子有氧運動EP.5｜適合65歲以上銀髮族｜彈力帶訓練 居家徒手健身｜高雄好家宅 防疫電視台", "ch": "KSD雄愛運動", "m": 29, "part": "全身", "pos": "坐姿", "typ": "跟練", "aud": "長者"}, {"id": "Pdtw4V_X_tg", "t": "銀髮族彈力帶入門訓練｜坐姿彈力帶訓練｜Resistance band workout at home｜｜預防及延緩失能失智運動操", "ch": "心起動", "m": 4, "part": "全身", "pos": "坐姿", "typ": "跟練", "aud": "長者"}, {"id": "H3zptqfbMoQ", "t": "在家就能練！高齡者30分鐘彈力帶下肢運動 ft 葉耀中教練", "ch": "i 醫健康網", "m": 32, "part": "下肢", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "uJNYbORX-X8", "t": "在家就能練！高齡者30分鐘彈力帶上肢運動 ft 葉耀中教練", "ch": "i 醫健康網", "m": 32, "part": "上肢", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "mP45TdjL-2w", "t": "在家就能練！高齡者30分鐘彈力帶核心運動 ft 葉耀中教練", "ch": "i 醫健康網", "m": 30, "part": "核心", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "cMQFDWxmCT8", "t": "【中高齡運動 - 彈力帶上肢肌力訓練】坐著運動，也可以強化手臂力量   ▏北木健身", "ch": "北木健身治療師 Kopi", "m": 8, "part": "上肢", "pos": "坐姿", "typ": "跟練", "aud": "長者"}, {"id": "ltkZB6dVi50", "t": "全齡運動推廣｜彈力帶肩膀肌力訓練｜ 肩關節 活動度 肌力 上肢 肌少症", "ch": "Suport肌齊力", "m": 36, "part": "肩頸", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "xk23vh8ZZMc", "t": "樂齡銀髮彈力帶伸展運動｜無人熟識｜上肢肌耐力｜預防及延緩失智｜Fish教練", "ch": "Fish教練", "m": 4, "part": "上肢", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "yIoXjPAgJIM", "t": "肌少症運動--腿部 彈力帶【第六篇】高齡銀髮族最適合的肌力運動 讓年長者在家輕鬆可做的腿部強化肌肉運動", "ch": "樂久生銀養生活館", "m": 6, "part": "下肢", "pos": "依影片", "typ": "跟練", "aud": "長者"}, {"id": "wh1_P_Ahdds", "t": "會致命!肌少症基礎代謝低 彈力帶運動5招上肢練好練滿｜TVBS新聞｜擠看看", "ch": "TVBS NEWS", "m": 7, "part": "上肢", "pos": "依影片", "typ": "教學說明", "aud": "長者"}, {"id": "0h4UIrIzlys", "t": "在家就能做！5招 彈力帶運動 強化肌力 預防骨質疏鬆！【 江P醫件事 125】 江坤俊醫師", "ch": "健康2.0", "m": 8, "part": "全身", "pos": "依影片", "typ": "教學說明", "aud": "長者"}, {"id": "hOYK2K5LEw4", "t": "6招彈力帶運動 同時達到 有氧 肌力訓練 效果！ 健康2.0 精華", "ch": "健康2.0", "m": 3, "part": "全身", "pos": "依影片", "typ": "教學說明", "aud": "長者"}, {"id": "881Rd0av2pI", "t": "94i運動｜想預防肌少症？就用彈力帶運動來延緩老化！ ｜ EP13 feat.國民體適能指導員 小葛", "ch": "i運動", "m": 7, "part": "全身", "pos": "依影片", "typ": "教學說明", "aud": "長者"}, {"id": "uB8urBH28Uo", "t": "【中化銀髮小講堂】防老肌力訓練在家做! 輕鬆用彈力帶幫長輩漸健美!﹝生活復能篇﹞", "ch": "中化銀髮事業CSC", "m": 2, "part": "全身", "pos": "依影片", "typ": "教學說明", "aud": "長者"}, {"id": "7qs6_pM_Daw", "t": "運用彈力帶加強手臂和肩膀肌力｜台北榮總王柏堯職能治療師｜癌疲憊運動訓練", "ch": "癌症希望基金會", "m": 4, "part": "上肢", "pos": "依影片", "typ": "教學說明", "aud": "長者"}, {"id": "PSc2rf6fVnA", "t": "五招彈力帶創意教學｜下肢訓練｜樂齡團體運動", "ch": "力躍運動", "m": 2, "part": "下肢", "pos": "依影片", "typ": "教學說明", "aud": "長者"}, {"id": "p-nJoQj6az0", "t": "348春夏秋冬-銀髮族彈力帶坐姿運動（指導老師：黃鈺媄）", "ch": "長照2.0銀髮族健康促進", "m": 4, "part": "全身", "pos": "坐姿", "typ": "音樂律動", "aud": "長者"}, {"id": "eB9Pe7Lsey0", "t": "231擁抱你離去-銀髮族彈力帶運動（指導老師：黃鈺媄）", "ch": "長照2.0銀髮族健康促進", "m": 4, "part": "全身", "pos": "依影片", "typ": "音樂律動", "aud": "長者"}, {"id": "8toHJbVj6Jg", "t": "707虹彩妹妹-銀髮族彈力帶運動（指導老師：黃鈺媄）", "ch": "長照2.0銀髮族健康促進", "m": 3, "part": "全身", "pos": "依影片", "typ": "音樂律動", "aud": "長者"}, {"id": "oUJJdQ-cQhA", "t": "476柔-銀髮族彈力帶運動(指導老師:黃鈺媄)", "ch": "長照2.0銀髮族健康促進", "m": 4, "part": "全身", "pos": "依影片", "typ": "音樂律動", "aud": "長者"}, {"id": "ZE96PTLsOg4", "t": "909八面玲瓏-銀髮族彈力帶運動（指導老師：黃鈺媄編制）", "ch": "長照2.0銀髮族健康促進", "m": 4, "part": "全身", "pos": "依影片", "typ": "音樂律動", "aud": "長者"}, {"id": "ii1i17VRHgE", "t": "082擁抱你的離去-彈力帶運動 （指導老師：黃鈺媄）", "ch": "長照2.0銀髮族健康促進", "m": 5, "part": "全身", "pos": "依影片", "typ": "音樂律動", "aud": "長者"}, {"id": "NfCZq42YPeQ", "t": "1645大船入港-銀髮族彈力帶運動（指導老師：葉嘉淇編制）", "ch": "長照2.0銀髮族健康促進", "m": 4, "part": "全身", "pos": "依影片", "typ": "音樂律動", "aud": "長者"}, {"id": "grERlGI_lLc", "t": "1715春夏秋冬-銀髮族彈力帶運動（指導老師：葉嘉淇編制）", "ch": "長照2.0銀髮族健康促進", "m": 4, "part": "全身", "pos": "依影片", "typ": "音樂律動", "aud": "長者"}, {"id": "_PKxLbhHEF0", "t": "老人住宅-勇骨椅子運動(肌力訓練_彈力帶)", "ch": "Meng Tzu Hou", "m": 2, "part": "全身", "pos": "坐姿", "typ": "單一動作", "aud": "長者"}, {"id": "j1auL1gev_o", "t": "彈力帶/坐姿/上肢+核心運動", "ch": "愛力樂健小站", "m": 2, "part": "上肢", "pos": "坐姿", "typ": "單一動作", "aud": "長者"}, {"id": "tOmR45vPpI4", "t": "彈力帶坐姿核心訓練 徐老師", "ch": "屏東大學USR 讓生命不同凡「想」", "m": 2, "part": "核心", "pos": "坐姿", "typ": "單一動作", "aud": "長者"}, {"id": "KPV7hxTEIRc", "t": "中度肌少症-彈力帶(股四頭肌)", "ch": "府城動起來", "m": 1, "part": "下肢", "pos": "依影片", "typ": "單一動作", "aud": "長者"}, {"id": "iVj5hWSTniw", "t": "重度肌少症-彈力帶(背部肌群)", "ch": "府城動起來", "m": 2, "part": "上肢", "pos": "依影片", "typ": "單一動作", "aud": "長者"}, {"id": "pZ14t5t6sI4", "t": "中度肌少症-彈力帶(上部背肌)", "ch": "府城動起來", "m": 1, "part": "上肢", "pos": "依影片", "typ": "單一動作", "aud": "長者"}, {"id": "JCcG-_9iBrQ", "t": "中度肌少症-彈力帶(背部訓練)", "ch": "府城動起來", "m": 1, "part": "上肢", "pos": "依影片", "typ": "單一動作", "aud": "長者"}, {"id": "5Y-jVcqj5IQ", "t": "中度肌少症-彈力帶(手臂外側)", "ch": "府城動起來", "m": 1, "part": "上肢", "pos": "依影片", "typ": "單一動作", "aud": "長者"}, {"id": "tl2G-w9ePN8", "t": "中度肌少症-彈力帶(胸肌訓練)", "ch": "府城動起來", "m": 1, "part": "上肢", "pos": "依影片", "typ": "單一動作", "aud": "長者"}, {"id": "LzU6HUg8K_E", "t": "中度肌少症-彈力帶(手臂前側)", "ch": "府城動起來", "m": 1, "part": "上肢", "pos": "依影片", "typ": "單一動作", "aud": "長者"}, {"id": "Dyx9TSUnhgE", "t": "彈力帶運動-初階3-坐姿划船運動", "ch": "社團法人中華民國糖尿病衛教學會", "m": 1, "part": "上肢", "pos": "坐姿", "typ": "單一動作", "aud": "長者"}, {"id": "TXJzz8MVKoA", "t": "彈力帶運動-初階5-坐姿膝關節伸展", "ch": "社團法人中華民國糖尿病衛教學會", "m": 1, "part": "下肢", "pos": "坐姿", "typ": "單一動作", "aud": "長者"}, {"id": "3EaDnmGdIkc", "t": "彈力帶運動示範 膝關節伸直肌群訓練", "ch": "～物不物理沒關係～", "m": 1, "part": "下肢", "pos": "依影片", "typ": "單一動作", "aud": "長者"}, {"id": "nfRkBcEBdzk", "t": "彈力帶運動示範 坐姿肱二頭肌核心肌群訓練", "ch": "～物不物理沒關係～", "m": 1, "part": "上肢", "pos": "坐姿", "typ": "單一動作", "aud": "長者"}, {"id": "-XxUKDF168E", "t": "肩頸痠痛好不了？簡文仁教你用「彈力帶」舒緩，浴室、辦公室...隨時隨地還可增肌減脂", "ch": "良醫健康網", "m": 5, "part": "肩頸", "pos": "依影片", "typ": "教學說明", "aud": "一般"}, {"id": "mZYxx4KZPN4", "t": "英文字母YTWL-彈力帶肩胛運動輕鬆學！", "ch": "陳甫銓的物理治療筆記", "m": 5, "part": "肩頸", "pos": "依影片", "typ": "教學說明", "aud": "一般"}, {"id": "Rmgm0eIzbRw", "t": "(精華版)在家輕鬆做 彈力帶幫你拉開50肩", "ch": "933樂活網路台", "m": 3, "part": "肩頸", "pos": "依影片", "typ": "教學說明", "aud": "一般"}, {"id": "4s6eDuoKWO4", "t": "【堡你平安】改善 駝背 圓肩 這樣做！ 彈力帶 擴胸運動 在家輕鬆做！", "ch": "健康2.0", "m": 1, "part": "肩頸", "pos": "依影片", "typ": "單一動作", "aud": "一般"}, {"id": "X5uzBKJnxBo", "t": "彈力帶怎麼選 ●要用多少磅數？要幾條才足夠？｜葛蕾蒂斯Gladys Fit Life", "ch": "Gladys Fit Life", "m": 7, "part": "全身", "pos": "依影片", "typ": "教學說明", "aud": "一般"}, {"id": "mVF-fjJY4nQ", "t": "彈力帶訓練教學 I Decathlon", "ch": "迪卡儂台灣", "m": 1, "part": "全身", "pos": "依影片", "typ": "教學說明", "aud": "一般"}, {"id": "3Ybdqo4ZHwk", "t": "居家彈力帶訓練課表，只需一條彈力帶輕鬆搞定！ #好家在我在家【居家訓練&飲食 #3】", "ch": "營養健身葛格Peeta", "m": 9, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "一般"}, {"id": "uJufIBEON8k", "t": "【快學起來！5組彈力帶動作 居家阻力訓練必學！】教官訓練教室", "ch": "World Gym Taiwan", "m": 8, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "一般"}, {"id": "xR4xwzOrenw", "t": "在家也可以學會 居家基礎動作！一條彈力帶帶你練全身！", "ch": "女力健身 Nuli App", "m": 5, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "一般"}, {"id": "8de50u4vASg", "t": "An elastic band training for the whole body｜Jiuc Physiotherapist", "ch": "啾c物理治療師", "m": 14, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "一般"}, {"id": "xblGSgdgke8", "t": "【十分鐘系列】上肢訓練（運用彈力帶", "ch": "小葛教練", "m": 14, "part": "上肢", "pos": "依影片", "typ": "跟練", "aud": "一般"}, {"id": "VBOHH_KwMb4", "t": "彈力帶訓練｜一條彈力帶全身練透透，15分鐘肌肉硬起來。｜跟著黑面蔡媽媽運動", "ch": "黑面 蔡媽媽育兒動ㄗ動", "m": 9, "part": "全身", "pos": "依影片", "typ": "跟練", "aud": "一般"}];
+const OPT={aud:['長者','一般'],typ:['跟練','音樂律動','單一動作','教學說明'],part:['全身','上肢','下肢','核心','肩頸'],pos:['坐姿','依影片'],len:['5 分鐘內','6–15 分鐘','16 分鐘以上']};
+const F={aud:'',typ:'',part:'',pos:'',len:''};let onlyFav=false;
+let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem('band-fav')||'[]'))}catch(e){}
+const lenOf=m=>m<=5?'5 分鐘內':m<=15?'6–15 分鐘':'16 分鐘以上';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.querySelectorAll('.frow[data-k]').forEach(r=>{const k=r.dataset.k;OPT[k].forEach(o=>{const b=document.createElement('button');b.className='chip';b.textContent=o;b.onclick=()=>{F[k]=F[k]===o?'':o;draw()};r.appendChild(b)})});
+function draw(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  document.querySelectorAll('.frow[data-k] .chip').forEach(b=>b.classList.toggle('on',F[b.parentNode.dataset.k]===b.textContent));
+  document.getElementById('fav').classList.toggle('on',onlyFav);
+  const L=V.filter(v=>(!F.aud||v.aud===F.aud)&&(!F.typ||v.typ===F.typ)&&(!F.part||v.part===F.part)&&(!F.pos||v.pos===F.pos)&&(!F.len||lenOf(v.m)===F.len)&&(!onlyFav||fav.has(v.id))&&(!q||(v.t+v.ch).toLowerCase().includes(q)));
+  document.getElementById('grid').innerHTML=L.map(v=>`<div class="v"><button class="th" data-p="${v.id}" aria-label="播放"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt=""><i>${v.m} 分鐘</i></button><div class="bd"><h3>${esc(v.t)}</h3><div class="ch">${esc(v.ch)}</div><div class="tg"><span class="t-aud">${v.aud}</span><span class="t-typ">${v.typ}</span><span class="t-part">${v.part}</span><span class="t-pos">${v.pos}</span></div><div class="ac"><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">YouTube 開啟</a><button data-f="${v.id}" class="${fav.has(v.id)?'on':''}">${fav.has(v.id)?'★ 已收藏':'☆ 收藏'}</button></div></div></div>`).join('');
+  document.getElementById('n').textContent=L.length;document.getElementById('nf').textContent=fav.size;
+  document.getElementById('empty').style.display=L.length?'none':'block';
+}
+document.getElementById('q').oninput=draw;
+document.getElementById('fav').onclick=()=>{onlyFav=!onlyFav;draw()};
+document.getElementById('clr').onclick=()=>{for(const k in F)F[k]='';onlyFav=false;document.getElementById('q').value='';draw()};
+document.getElementById('grid').onclick=e=>{
+  const p=e.target.closest('[data-p]'),f=e.target.closest('[data-f]');
+  if(f){const i=f.dataset.f;fav.has(i)?fav.delete(i):fav.add(i);try{localStorage.setItem('band-fav',JSON.stringify([...fav]))}catch(e){}draw()}
+  if(p){const i=p.dataset.p;document.getElementById('fr').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${i}?autoplay=1&rel=0" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>`;document.getElementById('yt').href='https://www.youtube.com/watch?v='+i;document.getElementById('modal').classList.add('on')}
+};
+function close(){document.getElementById('modal').classList.remove('on');document.getElementById('fr').innerHTML=''}
+document.getElementById('cls').onclick=close;document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+draw();
+</script></body></html>
